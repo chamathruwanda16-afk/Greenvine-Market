@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-white text-gray-800">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vegetables - GreenVine Market</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-50">
+
+  <!-- Navigation -->
+ <header class="bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-100 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-green-700 dark:text-green-300">GreenVine Market</h1>
+      <nav class="space-x-4 text-lg">
+        <a href="index.html" class="hover:text-green-600 dark:hover:text-green-300">Home</a>
+        <a href="products.html" class="hover:text-green-600 dark:hover:text-green-300">Products</a>
+        <a href="about.html" class="hover:text-green-600 dark:hover:text-green-300">About us</a>
+        <a href="gallery.html" class="hover:text-green-600 dark:hover:text-green-300">Gallery</a>
+        <a href="subscribe.html" class="hover:text-green-600 dark:hover:text-green-300">Subscribe</a>
+
+        <!-- Toggle Button -->
+        <button id="toggleDark" class="bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-white text-sm px-3 py-1 rounded hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+          🌙 Dark Mode
+        </button>
+         <button class="bg-orange-400 text-white px-4 py-2 rounded hover:bg-orange-500">Sign up</button>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="flex flex-col lg:flex-row p-6 gap-6">
+    <!-- Sidebar Filters -->
+    <aside class="lg:w-1/4 bg-gray-900 text-white p-6 rounded-lg space-y-6">
+      <h2 class="text-2xl font-semibold">Filters</h2>
+      <div>
+        <label class="block font-semibold mb-1">CATEGORY</label>
+        <select class="w-full p-2 text-black rounded" onchange="location = this.value;">
+          <option disabled>Select Category</option>
+          <option value="fruit-box.html">Fruits</option>
+          <option value="products.html" selected>Vegetables</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">SORT BY</label>
+        <select class="w-full p-2 text-black rounded">
+          <option>Best Selling</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">PRICE RANGE</label>
+        <input type="text" placeholder="Min" class="w-full mb-2 p-2 text-black rounded" />
+        <input type="text" placeholder="Max" class="w-full p-2 text-black rounded" />
+      </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="lg:w-3/4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productGrid">
+      <!-- Products will be injected here by JavaScript -->
+    </section>
+  </main>
+
+  <!-- Product Script -->
+  <script>
+    async function fetchProducts() {
+      const container = document.getElementById('productGrid');
+      try {
+        const res = await fetch('http://localhost:3000/api/products');
+        const products = await res.json();
+
+        const vegetables = products.filter(p => p.category.toLowerCase() === 'vegetable');
+
+        if (vegetables.length === 0) {
+          container.innerHTML = "<p class='text-gray-600 col-span-full'>No vegetable products found.</p>";
+          return;
+        }
+
+        vegetables.forEach(product => {
+          const card = document.createElement('div');
+          card.className = "bg-white shadow rounded-lg overflow-hidden transition hover:scale-105 duration-300";
+
+          card.innerHTML = `
+            <img src="${product.image}" class="w-full h-48 object-cover" alt="${product.name}" />
+            <div class="p-4">
+              <h3 class="text-xl font-bold text-green-900 mb-1">${product.name}</h3>
+              <p class="text-gray-600 mb-2">${product.description || 'Fresh vegetable straight from our farm.'}</p>
+              <p class="text-orange-500 font-semibold text-lg mb-3">$${product.price.toFixed(2)}</p>
+              <button class="bg-orange-400 text-white px-4 py-2 rounded hover:bg-orange-500">Add to Cart</button>
+            </div>
+          `;
+
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = "<p class='text-red-500 col-span-full'>Failed to load products. Please check your server.</p>";
+        console.error(err);
+      }
+    }
+
+    fetchProducts();
+  </script>
+
+</body>
+</html>
+
+
+

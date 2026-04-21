@@ -1,0 +1,24 @@
+/* style.css */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Custom CSS variables for light and dark themes */
+:root {
+  --custom-bg: #ffffff;
+  --custom-text: #1f2937;
+}
+
+.dark {
+  --custom-bg: #1f2937;
+  --custom-text: #f9fafb;
+}
+
+body {
+  background-color: var(--custom-bg);
+  color: var(--custom-text);
+}
+
+
+
+

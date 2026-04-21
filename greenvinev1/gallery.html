@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery - GreenVine Market</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Navbar (reuse from other pages) -->
+ <header class="bg-white text-gray-800 dark:bg-gray-800 dark:text-gray-100 shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-green-700 dark:text-green-300">GreenVine Market</h1>
+      <nav class="space-x-4 text-lg">
+        <a href="index.html" class="hover:text-green-600 dark:hover:text-green-300">Home</a>
+        <a href="products.html" class="hover:text-green-600 dark:hover:text-green-300">Products</a>
+        <a href="about.html" class="hover:text-green-600 dark:hover:text-green-300">About us</a>
+        <a href="gallery.html" class="hover:text-green-600 dark:hover:text-green-300">Gallery</a>
+        <a href="subscribe.html" class="hover:text-green-600 dark:hover:text-green-300">Subscribe</a>
+
+        <!-- Toggle Button -->
+        <button id="toggleDark" class="bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-white text-sm px-3 py-1 rounded hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+          🌙 Dark Mode
+        </button>
+         <button class="bg-orange-400 text-white px-4 py-2 rounded hover:bg-orange-500">Sign up</button>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Gallery Grid -->
+  <main class="p-6">
+    <h2 class="text-3xl font-bold mb-6 text-green-800 text-center">Fresh Picks Gallery</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th.bing.com/th/id/OIP.bPmaj6UEE92iCuYwIeFsNgHaE6?rs=1&pid=ImgDetMain" class="w-full h-48 object-cover" alt="Carrots">
+        
+      </div>
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th.bing.com/th/id/OIP.7_-ER0X6ILUKzGVFTTQEbgHaD8?pid=ImgDet&w=200&h=107&c=7&dpr=1.4" class="w-full h-48 object-cover" alt="Oranges">
+        
+      </div>
+     
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th.bing.com/th/id/OIP.CE8ucZXNyMmLVjmPgZl7sAHaE1?rs=1&pid=ImgDetMain" class="w-full h-48 object-cover" alt="Oranges">
+        
+      </div>
+
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th-i.thgim.com/public/migration_catalog/article11463324.ece/alternates/LANDSCAPE_1200/08MN_CAPSICUM" class="w-full h-48 object-cover" alt="Oranges">
+       
+      </div>
+
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th.bing.com/th/id/OIP.R1-6od_9x3wgi4HZdEAvsQAAAA?rs=1&pid=ImgDetMain" class="w-full h-48 object-cover" alt="Oranges">
+       
+      </div>
+
+      <div class="shadow rounded-lg overflow-hidden">
+        <img src="https://th.bing.com/th/id/OIP.qUWoHUxXG_R71-R-GtW02wHaE8?rs=1&pid=ImgDetMain" class="w-full h-48 object-cover" alt="Oranges">
+        
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

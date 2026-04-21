@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Small Box",
+    "description": "Perfect for singles or couples. Contains 6 seasonal fruits and veggies.",
+    "price": 14.99
+  },
+  {
+    "name": "Family Box",
+    "description": "Feeds a small family. Includes 10–12 items of fresh produce.",
+    "price": 24.99
+  },
+  {
+    "name": "Custom Box",
+    "description": "Build your own box with your preferred fruits and vegetables.",
+    "price": 19.99
+  }
+  
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Organic Avocados",
+    "price": 4.99,
+    "category": "Fruits",
+    "description": "Fresh, locally-sourced avocados full of nutrients."
+  },
+  {
+    "id": 2,
+    "name": "Heirloom Tomatoes",
+    "price": 3.49,
+    "category": "Vegetables",
+    "description": "Juicy, colorful tomatoes perfect for salads."
+  },
+  {
+    "id": 1749601567753,
+    "name": "Cabbage",
+    "price": 2.99,
+    "category": "Vegetable",
+    "description": "Fresh organic cabbage",
+    "image": "https://via.placeholder.com/400x250?text=Cabbage"
+  },
+  {
+    "id": 1749616275037,
+    "name": "Tomato",
+    "price": 1.5,
+    "category": "Vegetable",
+    "description": "Juicy red tomatoes, farm fresh (100g).",
+    "image": "https://th.bing.com/th/id/OIP._KobPIoYy3PfiYs1M-jKKQHaHa?rs=1&pid=ImgDetMain"
+  }
+]
